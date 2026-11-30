@@ -1,0 +1,4 @@
+dataset,algo,n,f1_mean,f1_std,f1_ci95,balacc_mean,ratio_mean,sel_mean,evals,cache_hits,ls_trigger,ls_evals,ls_accept,ls_delta,time_s
+breast_cancer,SVM,5,0.9736,0.0204,0.0179,0.9728,1.0,30.0,0,0,0.0,0.0,0.0,0.0,0.0
+breast_cancer,BGWO_B,5,0.9659,0.0171,0.015,0.9624,0.1867,5.6,630,4,0.0,0.0,0.0,0.0,5.75
+breast_cancer,BGWO-ALS,5,0.9601,0.0207,0.0182,0.9562,0.1333,4.0,630,12,3.6,34.0,2.2,0.0107,5.58

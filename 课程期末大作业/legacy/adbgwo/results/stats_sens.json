@@ -1,0 +1,107 @@
+[
+  {
+    "dataset": "breast_cancer",
+    "pair": "AD-BGWO vs AD-BGWO:d_min=0.15",
+    "n": 15,
+    "mean_diff": -0.0019,
+    "p_value": 0.3452
+  },
+  {
+    "dataset": "breast_cancer",
+    "pair": "AD-BGWO vs AD-BGWO:d_min=0.30",
+    "n": 15,
+    "mean_diff": -0.0006,
+    "p_value": 0.8886
+  },
+  {
+    "dataset": "breast_cancer",
+    "pair": "AD-BGWO vs AD-BGWO:eta=0.5",
+    "n": 15,
+    "mean_diff": 0.0024,
+    "p_value": 0.4236
+  },
+  {
+    "dataset": "breast_cancer",
+    "pair": "AD-BGWO vs AD-BGWO:eta=2.0",
+    "n": 15,
+    "mean_diff": -0.0053,
+    "p_value": 0.2787
+  },
+  {
+    "dataset": "breast_cancer",
+    "pair": "AD-BGWO vs BGWO",
+    "n": 15,
+    "mean_diff": 0.0026,
+    "p_value": 0.5525
+  },
+  {
+    "dataset": "ionosphere",
+    "pair": "AD-BGWO vs AD-BGWO:d_min=0.15",
+    "n": 15,
+    "mean_diff": 0.0045,
+    "p_value": 0.2359
+  },
+  {
+    "dataset": "ionosphere",
+    "pair": "AD-BGWO vs AD-BGWO:d_min=0.30",
+    "n": 15,
+    "mean_diff": -0.0023,
+    "p_value": 0.9292
+  },
+  {
+    "dataset": "ionosphere",
+    "pair": "AD-BGWO vs AD-BGWO:eta=0.5",
+    "n": 15,
+    "mean_diff": -0.0035,
+    "p_value": 0.8613
+  },
+  {
+    "dataset": "ionosphere",
+    "pair": "AD-BGWO vs AD-BGWO:eta=2.0",
+    "n": 15,
+    "mean_diff": -0.0007,
+    "p_value": 0.8261
+  },
+  {
+    "dataset": "ionosphere",
+    "pair": "AD-BGWO vs BGWO",
+    "n": 15,
+    "mean_diff": -0.0033,
+    "p_value": 0.975
+  },
+  {
+    "dataset": "sonar",
+    "pair": "AD-BGWO vs AD-BGWO:d_min=0.15",
+    "n": 15,
+    "mean_diff": 0.0034,
+    "p_value": 0.7353
+  },
+  {
+    "dataset": "sonar",
+    "pair": "AD-BGWO vs AD-BGWO:d_min=0.30",
+    "n": 15,
+    "mean_diff": 0.0092,
+    "p_value": 0.5525
+  },
+  {
+    "dataset": "sonar",
+    "pair": "AD-BGWO vs AD-BGWO:eta=0.5",
+    "n": 15,
+    "mean_diff": 0.0019,
+    "p_value": 0.6949
+  },
+  {
+    "dataset": "sonar",
+    "pair": "AD-BGWO vs AD-BGWO:eta=2.0",
+    "n": 15,
+    "mean_diff": 0.0005,
+    "p_value": 0.975
+  },
+  {
+    "dataset": "sonar",
+    "pair": "AD-BGWO vs BGWO",
+    "n": 15,
+    "mean_diff": -0.0064,
+    "p_value": 0.4802
+  }
+]

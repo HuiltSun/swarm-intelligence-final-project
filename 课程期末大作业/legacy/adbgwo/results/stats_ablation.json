@@ -1,0 +1,65 @@
+[
+  {
+    "dataset": "breast_cancer",
+    "pair": "A_BGWO vs B_div",
+    "n": 15,
+    "mean_diff": -0.0026,
+    "p_value": 0.6378
+  },
+  {
+    "dataset": "breast_cancer",
+    "pair": "A_BGWO vs C_stag",
+    "n": 15,
+    "mean_diff": 0.0007,
+    "p_value": 0.9165
+  },
+  {
+    "dataset": "breast_cancer",
+    "pair": "A_BGWO vs D_full",
+    "n": 15,
+    "mean_diff": -0.0026,
+    "p_value": 0.5525
+  },
+  {
+    "dataset": "ionosphere",
+    "pair": "A_BGWO vs B_div",
+    "n": 15,
+    "mean_diff": 0.0014,
+    "p_value": 0.975
+  },
+  {
+    "dataset": "ionosphere",
+    "pair": "A_BGWO vs C_stag",
+    "n": 15,
+    "mean_diff": -0.0013,
+    "p_value": 0.1797
+  },
+  {
+    "dataset": "ionosphere",
+    "pair": "A_BGWO vs D_full",
+    "n": 15,
+    "mean_diff": 0.0033,
+    "p_value": 0.975
+  },
+  {
+    "dataset": "sonar",
+    "pair": "A_BGWO vs B_div",
+    "n": 15,
+    "mean_diff": 0.0182,
+    "p_value": 0.1167
+  },
+  {
+    "dataset": "sonar",
+    "pair": "A_BGWO vs C_stag",
+    "n": 15,
+    "mean_diff": -0.0003,
+    "p_value": 0.7353
+  },
+  {
+    "dataset": "sonar",
+    "pair": "A_BGWO vs D_full",
+    "n": 15,
+    "mean_diff": 0.0064,
+    "p_value": 0.4802
+  }
+]

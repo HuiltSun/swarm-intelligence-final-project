@@ -19,7 +19,7 @@
 ## 目录结构
 
 ```
-课程期末大作业/
+swarm-intelligence-final-project/
 ├─ src/
 │  ├─ config.py            全局参数：数据集、N/T、预算 BUDGET=630、种子 5 个、α=0.8、路径
 │  ├─ datasets.py          UCI 数据集下载与缓存（含 sklearn 内置 fallback）
@@ -48,7 +48,7 @@
 环境：Python 3.13 + numpy + scikit-learn + matplotlib（实验与作图）；生成文档另需 python-docx / python-pptx。
 
 ```bash
-cd 课程期末大作业
+cd swarm-intelligence-final-project
 python src/datasets.py                    # 下载并缓存三个 UCI 数据集
 bash run_als.sh                           # 主实验：8 方法 × 3 数据集 × 5 重复 × 5 折 = 600 行
 python src/summarize_als.py               # 汇总 + 配对统计 -> summary_als.csv / stats_als.json

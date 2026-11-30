@@ -12,7 +12,7 @@
 ## 复现入口与环境
 
 ```bash
-cd /e/群体智能/课程期末大作业
+cd /e/群体智能/swarm-intelligence-final-project
 PYTHONPATH=src "C:/Users/Admin/miniconda3/python.exe" src/replicate_gwo.py
 ```
 
@@ -134,8 +134,8 @@ GWO 原论文连续基准复现  N=30  T=500  dims=[10, 30]  runs=30  seeds=1..3
 | F10 | Griewank | 10 | 3.869e-02 | 3.822e-02 | 2.315e-02 | 0.000e+00 | 1.189e-01 | 3.869e-02 |
 | F10 | Griewank | 30 | 4.889e-03 | 1.376e-02 | 0.000e+00 | 0.000e+00 | 6.180e-02 | 4.889e-03 |
 ------------------------------------------------------------------------------
-CSV  : E:\群体智能\课程期末大作业\results\gwo_replication.csv（360 行数据 + 1 行表头）
-FIG  : E:\群体智能\课程期末大作业\results\figures\fig_gwo_conv.png
+CSV  : E:\群体智能\swarm-intelligence-final-project\results\gwo_replication.csv（360 行数据 + 1 行表头）
+FIG  : E:\群体智能\swarm-intelligence-final-project\results\figures\fig_gwo_conv.png
 耗时 : 10.1 s
 exit code 0
 ```

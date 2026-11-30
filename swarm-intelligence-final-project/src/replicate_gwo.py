@@ -1,7 +1,7 @@
 """复现 GWO 原论文的连续基准实验：6 个基准函数 × {d=10, d=30} × 30 次独立运行。
 
 运行（PYTHONPATH 指向 src，脚本内不依赖其他项目模块）：
-    cd 课程期末大作业 && PYTHONPATH=src "C:/Users/Admin/miniconda3/python.exe" src/replicate_gwo.py
+    cd swarm-intelligence-final-project && PYTHONPATH=src "C:/Users/Admin/miniconda3/python.exe" src/replicate_gwo.py
 
 输出：
     results/gwo_replication.csv       列：function,dim,run,best

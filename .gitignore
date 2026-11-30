@@ -1,11 +1,12 @@
+# 仅保留课程期末大作业；实验材料目录不入库（保留在磁盘上）
+/实验材料/
+
 # Python
 __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
 venv/
-
-# 实验材料/ 下的虚拟环境体积过大，不入库（可用 requirements 重建）
 
 # 运行产物
 logs/*.log

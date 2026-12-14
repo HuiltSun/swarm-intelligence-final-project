@@ -19,7 +19,7 @@
 ├─ swarm-intelligence-final-project/
 │  ├─ README.md         完整文档：方法、实验协议、结果表、复现步骤
 │  ├─ run_als.sh        主实验入口（24 分片并行）
-│  └─ src/              全部源码（18 个 Python 模块）
+│  └─ src/              全部源码（17 个 Python 模块 + 1 个 HTML 模板）
 └─ .gitignore           只纳入代码与 README 的规则
 ```
 

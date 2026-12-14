@@ -1,5 +1,27 @@
-# 仅保留课程期末大作业；实验材料目录不入库（保留在磁盘上）
+# ─────────────────────────────────────────────────────────────
+# 本仓库只纳入「源代码 + README」
+# 以下内容只保留在本地磁盘，不进入版本库
+# ─────────────────────────────────────────────────────────────
+
+# 课程实验材料与验收资料（与期末大作业无关）
 /实验材料/
+/验收准备/
+
+# 期末大作业的本地交付物（论文、答辩稿、历史版本存档）
+/交付物/
+
+# 运行产物：数据集缓存、实验原始结果、日志
+/swarm-intelligence-final-project/data/
+/swarm-intelligence-final-project/results/
+/swarm-intelligence-final-project/logs/
+
+# 生成的文档：论文 docx、Markdown 稿、答辩 pptx/pdf、复现报告
+/swarm-intelligence-final-project/*.docx
+/swarm-intelligence-final-project/*.pptx
+/swarm-intelligence-final-project/*.pdf
+/swarm-intelligence-final-project/*.html
+/swarm-intelligence-final-project/*.md
+!/swarm-intelligence-final-project/README.md
 
 # Python
 __pycache__/
@@ -7,10 +29,9 @@ __pycache__/
 *.egg-info/
 .venv/
 venv/
-
-# 运行产物
-logs/*.log
 *.log
+
+# Office 临时文件
 ~$*.docx
 ~$*.pptx
 

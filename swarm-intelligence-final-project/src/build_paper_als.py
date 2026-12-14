@@ -21,6 +21,10 @@ ALGO_CN = {"SVM": "SVM（全特征）", "BGWO_B": "BGWO（基线）",
            "BPSO_B": "BPSO", "BACO_B": "BACO",
            "AD-BGWO": "AD-BGWO（前期机制）"}
 LS_ALGOS = ["BGWO-LSfix", "BGWO-LSstag", "BGWO-ALS"]
+# 表 3 的“对手”列用短标签，避免窄列内多次换行
+OPP_CN = {"BGWO-LSfix": "LSfix（固定间隔）", "BGWO-LSstag": "LSstag（停滞触发）",
+          "BGWO-ALS": "ALS（本文）", "BPSO_B": "BPSO", "BACO_B": "BACO",
+          "AD-BGWO": "AD-BGWO（前期）"}
 
 
 def _load_summary():
@@ -119,7 +123,7 @@ def all_ds_sentence(template, sep="；"):
 
 def build_blocks():
     b = []
-    b.append(("title", "二进制灰狼特征选择中的精英局部搜索机制：稀疏性收益与计算开销分析"))
+    b.append(("title", "二进制灰狼特征选择中的精英局部搜索机制：\n稀疏性收益与计算开销分析"))
     b.append(("title", "Elite Local Search in Binary Grey Wolf Feature Selection: "
                        "Analysis of Sparsity Benefits and Computational Cost"))
     b.append(("center", "（课程期末大作业 · 群体智能 · 2 人小组）"))
@@ -161,7 +165,13 @@ def build_blocks():
            max(v(d, "BGWO-ALS", "ls_evals") for d in DS_ORDER),
            min(ls_ratio(d) for d in DS_ORDER), max(ls_ratio(d) for d in DS_ORDER),
            c("breast_cancer", "SVM")["mean_diff"], c("ionosphere", "SVM")["mean_diff"])))
-    b.append(("p", "关键词：特征选择；灰狼优化；二进制优化；局部搜索；评价预算；等价检验；稀疏性", False))
+    b.append(("kw", "关键词：", "特征选择；灰狼优化；二进制优化；局部搜索；评价预算；等价检验；稀疏性"))
+    b.append(("pb",))
+    b.append(("h", "Abstract", 1))
+    b.append(("p", "Wrapper-based feature selection treats classifier accuracy as the fitness of a subset search, while the binary grey wolf optimizer (BGWO) generates subsets by Sigmoid probability sampling, so improvements found in late iterations cannot be frozen. This paper embeds a local search over the Hamming-radius-1 neighbourhood of the alpha elite into standard BGWO, yielding BGWO-ALS: features are visited in random order under a first-improvement rule, only strictly improving flips are accepted (at most 15 moves), the search triggers only after five stalled generations and at least five generations since the previous trigger, and accepted solutions are written back with beta and delta re-ranked. Every method shares an identical evaluation budget of Bmax = 630, so none of them buys accuracy with extra evaluations. Nested cross-validation (outer stratified 5-fold x 5 fixed seeds, inner 3-fold) on Breast Cancer WDBC, Ionosphere and Sonar gives 25 (repeat, fold) paired units; folds within a repeat share training data, so they are not treated as independent. Tests are Wilcoxon signed-rank with Holm correction, Cohen's dz, Cliff's delta, 90%/95% CIs, TOST equivalence (delta = 0.01) and the minimum detectable effect (alpha = 0.05, power = 0.80)."))
+    b.append(("p", "Results. (1) The accuracy goal is not supported: the paired Macro-F1 differences of BGWO-ALS against BGWO are -0.0016, +0.0030 and -0.0050 (p = 0.677, 0.546, 0.689), and only Breast Cancer passes the TOST equivalence test (p = 0.021); Ionosphere and Sonar are neither shown equivalent nor significantly different, with minimum detectable effects of 0.0114, 0.0191 and 0.0317. (2) Sparsity gains are conditional: the number of selected features on Breast Cancer drops from 5.96 to 4.32 (-27.5%, 95% CI [-2.17, -1.11], Holm p < 0.001, dz = -1.27), while Ionosphere (-0.48) and Sonar (-0.72) move in the same direction but remain non-significant. (3) The computational advantage holds: total evaluation counts are identical across methods, and first-improvement local search spends only 25.1-28.5 evaluations per fold, 12%-22% of the full-scan variants. (4) Full-feature SVM remains an upper bound on all three datasets. The elite local search is therefore a non-degrading, low-cost, conditionally sparsifying refinement operator rather than an accuracy booster; its value on high-dimensional, expensive problems remains a hypothesis."))
+    b.append(("kw_en", "Keywords: ", "feature selection; grey wolf optimizer; binary optimization; local search; evaluation budget; equivalence testing; sparsity"))
+    b.append(("pb",))
 
     # ---------------------------------------------------------------- 1 引言
     b.append(("h", "1  引言", 1))
@@ -391,7 +401,8 @@ def build_blocks():
                          "%d" % int(v(ds, algo, "evals")),
                          "%.1f" % v(ds, algo, "time_s")])
     b.append(("tbl", ["数据集", "方法", "测试 Macro-F1", "平衡准确率", "特征数（比例）", "评价次数", "时间/s"],
-              rows, "表 2  主结果（25 个 (重复, 折) 配对单位的均值与标准差）"))
+              rows, "表 2  主结果（25 个 (重复, 折) 配对单位的均值与标准差）",
+              [1.45, 2.6, 2.45, 2.4, 2.8, 1.9, 1.4]))
     b.append(("img", str(FIG_DIR / "fig_als_main.png"),
               "图 1  各方法的测试集 Macro-F1（a）与所选特征比例（b）"))
     b.append(("p",
@@ -429,13 +440,14 @@ def build_blocks():
     for ds in DS_ORDER:
         for algo in ["BGWO-LSfix", "BGWO-LSstag", "BGWO-ALS", "BPSO_B", "BACO_B", "AD-BGWO"]:
             r = c(ds, algo)
-            prow.append([DS_SHORT[ds], ALGO_CN[algo],
-                         dstr(r["mean_diff"]) + " " + ci90(r),
+            prow.append([DS_SHORT[ds], OPP_CN[algo],
+                         dstr(r["mean_diff"]) + "\n" + ci90(r),
                          pstr(r["p_wilcoxon"]), pstr(r["p_holm"]),
                          "%+.2f" % r["cohen_dz"], "%d/%d/%d" % (r["wins"], r["losses"], r["ties"]),
                          verdict(r), "%.4f" % MDEC[ds]["mde_f1"]])
     b.append(("tbl", ["数据集", "对手（vs BGWO）", "ΔF1 与 90% CI", "p", "Holm p", "dz", "胜/负/平", "判定", "MDE"],
-              prow, "表 3  与 BGWO 基线的配对比较（n=25，ΔF1=F1_对手−F1_BGWO）"))
+              prow, "表 3  与 BGWO 基线的配对比较（n=25，ΔF1=F1_对手−F1_BGWO）",
+              [1.2, 2.1, 3.05, 1.05, 1.25, 0.95, 1.2, 1.85, 1.05]))
     b.append(("img", str(FIG_DIR / "fig_als_diff.png"),
               "图 2  各方法相对 BGWO 的配对差值（90% 置信区间）与 ±0.01 等价带"))
     b.append(("p",
@@ -462,15 +474,16 @@ def build_blocks():
     srow = []
     for ds in DS_ORDER:
         r = SEL[(ds, "BGWO-ALS", "BGWO_B")]
-        srow.append([DS_CN[ds],
+        srow.append([DS_SHORT[ds],
                      "%.2f → %.2f" % (r["mean_b"], r["mean_a"]),
                      "%+.2f（%+.1f%%）" % (r["mean_diff"], 100 * r["rel"]),
                      "[%+.2f, %+.2f]" % (r["ci95_lo"], r["ci95_hi"]),
                      pstr2(r["p_wilcoxon"]), pstr2(r["p_holm"]),
                      "%+.2f" % r["cohen_dz"],
                      "%d/%d/%d" % (r["losses"], r["wins"], r["ties"])])
-    b.append(("tbl", ["数据集", "特征数 BGWO → ALS", "Δ（相对变化）", "95% CI", "p", "Holm p", "dz", "减/增/平"],
-              srow, "表 4  BGWO-ALS 与 BGWO 的特征数配对比较（n=25，差值 = ALS − BGWO）"))
+    b.append(("tbl", ["数据集", "BGWO→ALS", "Δ（相对变化）", "95% CI", "p", "Holm p", "dz", "减/增/平"],
+              srow, "表 4  BGWO-ALS 与 BGWO 的特征数配对比较（n=25，差值 = ALS − BGWO）",
+              [1.75, 2.6, 2.35, 2.45, 1.3, 1.5, 1.1, 1.45]))
     rb, ri, rs = sa[0], sa[1], sa[2]
     b.append(("p",
         "Breast Cancer 上特征数由 %.2f 降到 %.2f（%+.2f 个，%+.1f%%），95%% CI 为 [%+.2f, %+.2f]，不含 0，"
@@ -701,6 +714,7 @@ def build_blocks():
         "（3）在 Arcene、Gisette 等高维数据与多类、深度模型场景复检上述假设。"))
 
     # ---------------------------------------------------------------- 参考文献
+    b.append(("pb",))
     b.append(("h", "参考文献", 1))
     refs = [
         "[1] Mirjalili S, Mirjalili S M, Lewis A. Grey wolf optimizer[J]. Advances in Engineering Software, 2014, 69: 46-61.",
@@ -724,6 +738,7 @@ def build_blocks():
         b.append(("ref", r))
 
     # ---------------------------------------------------------------- 附录
+    b.append(("pb",))
     b.append(("h", "附录 A  分工与实施计划", 1))
     b.append(("p",
         "本作业由 2 人小组完成，工作量按 50%/50% 分摊。成员甲负责算法设计与实现（BGWO 基线、"

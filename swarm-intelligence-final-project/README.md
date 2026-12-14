@@ -1,20 +1,29 @@
 # 课程期末大作业 · 二进制灰狼特征选择中的精英局部搜索机制：稀疏性收益与计算开销分析
 
-2 人小组作业（各 50%）。本目录是可直接复现的交付包：源代码 + 数据集缓存 + 全部实验结果 + 论文 + 答辩 PPT + 交付审计脚本。
+2 人小组作业（各 50%）。**本仓库只包含源代码与 README**：数据集缓存、实验原始结果、论文与答辩稿都是可由这些脚本重新生成的本地产物，不进入版本库（见 `.gitignore`）。
 
 英文题目：*Elite Local Search in Binary Grey Wolf Feature Selection: Analysis of Sparsity Benefits and Computational Cost*
 
-## 交付物
+## 仓库内容
 
-| 文件 | 说明 |
+| 路径 | 说明 |
 | --- | --- |
-| `期末大作业论文_BGWO-ALS.docx` | 正式论文（摘要、7 章正文、16 条参考文献、附录 A 分工与 21 天计划、附录 B 复现命令、附录 C 交付清单；6 表 4 图） |
+| `src/` | 全部源码：参数配置、数据集、优化器、适应度、实验驱动、汇总统计、作图、文档渲染、交付审计（见下） |
+| `run_als.sh` | 主实验入口（24 分片并行：8 方法 × 3 数据集 × 5 重复 × 5 折） |
+| `README.md` | 本文档 |
+
+## 本地产物（可由脚本生成，不入库）
+
+| 路径 | 说明 |
+| --- | --- |
+| `期末大作业论文_BGWO-ALS.docx` | 正式论文（摘要、7 章正文、16 条参考文献、附录 A 分工与 21 天计划、附录 B 复现命令、附录 C 交付清单；8 表 4 图） |
 | `论文_BGWO-ALS.md` | 论文 Markdown 版（同一数据源渲染，便于 diff 与快速预览） |
-| `期末大作业答辩_BGWO-ALS.pptx` | 13 页答辩 PPT（16:9，5–10 分钟） |
+| `期末大作业答辩_BGWO-ALS.pptx` | 16 页答辩 PPT（16:9，8–10 分钟） |
+| `大作业实验演示.html` | 单文件可交互演示页（`src/build_demo_html.py` 生成，`file://` 直接打开） |
 | `复现报告_GWO.md` | GWO 原论文连续基准函数的**部分实验复现**报告（含核对清单） |
-| `results/` | 主实验原始行 `runs_als.csv`、汇总 `summary_als.csv`、配对统计 `stats_als.json`、特征数/TOST/MDE 复核 `sel_stats.csv`/`stats_checks.json`、`diag_als.csv`、`gwo_replication.csv`、`figures/` |
-| `src/` | 全部源码（见下） |
-| `legacy/adbgwo/` | 前期 AD-BGWO 版本的论文、PPT、源码、结果与图（只存档，不参与最终结论） |
+| `data/` | 三个 UCI 数据集的本地 CSV 缓存（`src/datasets.py` 下载） |
+| `results/` | 主实验原始行 `runs_als.csv`、汇总 `summary_als.csv`、配对统计 `stats_als.json`、复核 `sel_stats.csv`/`stats_checks.json`、`figures/` |
+| 仓库外的 `交付物/` | 论文、答辩稿、前期 AD-BGWO 版本与旧版 13 页答辩稿的归档 |
 
 ## 目录结构
 
@@ -35,12 +44,11 @@ swarm-intelligence-final-project/
 │  ├─ docx_render.py       Word/Markdown 渲染库（不依赖任何实验数据）
 │  ├─ ppt_render.py        PPT 布局与绘图 helper（不依赖实验数据）
 │  ├─ build_paper_als.py   生成论文 docx + md（数字全部从 results/ 读取）
-│  ├─ build_ppt_als.py     生成答辩 pptx
+│  ├─ build_demo_html.py   生成单文件可交互演示页（读取 results/ 与模板）
+│  ├─ demo_template.html   演示页模板（无外部依赖）
+│  ├─ build_ppt_als.py     旧版 13 页 pptx 生成脚本（存档参考）
 │  └─ audit_delivery.py    交付一致性审计：docx/md/pptx 与 stats 文件的关键数字、旧表述残留
-├─ run_als.sh              主实验（24 分片并行，8 方法 × 3 数据集 × 5 重复 × 5 折）
-├─ results/                结果 CSV / JSON / 图
-├─ legacy/adbgwo/          前期 AD-BGWO 版本存档
-└─ 期末大作业论文_BGWO-ALS.docx、论文_BGWO-ALS.md、期末大作业答辩_BGWO-ALS.pptx、复现报告_GWO.md
+└─ run_als.sh              主实验（24 分片并行，8 方法 × 3 数据集 × 5 重复 × 5 折）
 ```
 
 ## 快速复现
@@ -56,7 +64,7 @@ python src/stats_checks.py                # 特征数配对 / TOST+MDE / 预算�
 python src/figures_als.py                 # 图 1–4
 python src/replicate_gwo.py               # GWO 原论文连续基准复现（约 10 s）
 python src/build_paper_als.py             # 论文 docx + md
-python src/build_ppt_als.py               # 答辩 pptx
+python src/build_demo_html.py             # 单文件可交互演示页
 python src/audit_delivery.py              # 一致性审计，期望 FAILS = 0
 ```
 
@@ -92,4 +100,4 @@ python src/audit_delivery.py              # 一致性审计，期望 FAILS = 0
 
 ## 说明
 
-实验结果为真实运行所得，未做挑选或修饰：所有种子、参数、脚本、原始行级结果都在仓库内，可逐位复现；阴性结果按课程要求如实保留，并给出机制解释（论文 6.8 节四条）。前期 AD-BGWO 版本完整保留在 `legacy/adbgwo/`，与最终模型彻底区分，不参与结论。
+实验结果为真实运行所得，未做挑选或修饰：所有种子、参数与脚本都在仓库内，原始行级结果可由上述命令重新生成并逐位复现；阴性结果按课程要求如实保留，并给出机制解释（论文 6.8 节四条）。前期 AD-BGWO 版本完整保留在本地 `交付物/legacy-adbgwo/`，与最终模型彻底区分，不参与结论。
